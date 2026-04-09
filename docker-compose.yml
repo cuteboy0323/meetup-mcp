@@ -1,0 +1,18 @@
+services:
+  meetup-mcp:
+    build:
+      context: .
+      dockerfile: src/Meetup.McpServer/Dockerfile
+    image: aaronontheweb/meetup-mcp:latest
+    container_name: meetup-mcp
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - ASPNETCORE_URLS=http://+:5180
+    env_file:
+      - .env
+    volumes:
+      - meetup-mcp-tokens:/home/app/.meetup-mcp
+
+volumes:
+  meetup-mcp-tokens:

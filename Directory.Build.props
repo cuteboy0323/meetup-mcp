@@ -1,0 +1,42 @@
+<Project>
+  <PropertyGroup>
+    <Copyright>Copyright © $([System.DateTime]::Now.Year) StannardLabs</Copyright>
+    <Authors>StannardLabs</Authors>
+    <Tags>meetup,mcp,model-context-protocol,dotnet</Tags>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <VersionPrefix>0.2.2</VersionPrefix>
+    <PackageReleaseNotes>Fixes `create_venue` throwing when the Meetup API returns duplicate venue suggestions.
+
+**Bug Fixes**
+
+* Fixed `create_venue` throwing `InvalidOperationException` on `venue_exists` instead of returning `didYouMean` suggestions ([#33](https://github.com/Aaronontheweb/meetup-mcp/issues/33), [#34](https://github.com/Aaronontheweb/meetup-mcp/pull/34))</PackageReleaseNotes>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NetStandardLibVersion>netstandard2.0</NetStandardLibVersion>
+    <NetLibVersion>net10.0</NetLibVersion>
+    <NetCoreTestVersion>net10.0</NetCoreTestVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)\akkalogo.png" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <PackageTags>meetup;mcp;llm;automation</PackageTags>
+    <PackageProjectUrl>https://github.com/Aaronontheweb/meetup-mcp</PackageProjectUrl>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageIcon>akkalogo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <!-- Optional: Embed source files that are not tracked by the source control manager in the PDB -->
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <!-- Optional: Build symbol package (.snupkg) to distribute the PDB containing Source Link -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+</Project>
